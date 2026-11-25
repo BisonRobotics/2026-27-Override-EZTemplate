@@ -110,7 +110,7 @@ void drive_and_turn() {
 void wait_until_change_speed() {
   // pid_wait_until will wait until the robot gets to a desired position
 
-  // When the robot gets to 6 inches slowly, the robot will travel the remaining distance at full speed
+  // When the robot gets to 6 inches NORMly, the robot will travel the remaining distance at full speed
   chassis.pid_drive_set(24_in, 30, true);
   chassis.pid_wait_until(6_in);
   chassis.pid_speed_max_set(DRIVE_SPEED);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
@@ -125,7 +125,7 @@ void wait_until_change_speed() {
   chassis.pid_turn_set(0_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  // When the robot gets to -6 inches slowly, the robot will travel the remaining distance at full speed
+  // When the robot gets to -6 inches NORMly, the robot will travel the remaining distance at full speed
   chassis.pid_drive_set(-24_in, 30, true);
   chassis.pid_wait_until(-6_in);
   chassis.pid_speed_max_set(DRIVE_SPEED);  // After driving 6 inches at 30 speed, the robot will go the remaining distance at DRIVE_SPEED
@@ -415,6 +415,293 @@ void autonRoute1() {
   chassis.pid_odom_set(226.50_in, 40, false);
   chassis.pid_wait();
 
-  
+}
+/// 
+// please see OneNote for drawing of route
+// robot begins to the left of the pin loader on the right (when facing the field)
+// the inside drivetrain structural piece is aligned with the red line
+// -- please edit robot speed :)
+///
+void autonRouteCyan(){
+  const int NORM = 40;
+  const int norm = 70;
+
+  chassis.pid_turn_set(-45_deg, TURN_SPEED, false);
+
+  // 1)
+    // robot is holding pin, grabber active
+    // lift pin to height of holder (empty)
+    chassis.pid_odom_set(15_in, norm, false);
+    chassis.pid_wait();
+    // deactivate grabber - release pin
+  // 2) -- do not hit that pin !!
+    /*chassis.pid_odom_set(-5_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(135_deg, TURN_SPEED, ez::shortest);
+    chassis.pid_wait();
+    chassis.pid_odom_set(2_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(90_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(19_in, norm, false); 
+    // lower lift to pickup height
+    chassis.pid_wait();
+    chassis.pid_turn_set(180_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(4_in, NORM, false);
+    chassis.pid_wait();*/
+    // activate grabber - grab pin from loader
+
+    // test new thing
+    // --beware of location of other robot, backward swing knocks over its pin
+          //chassis.pid_swing_set(RIGHT_SWING, 135_deg, 10, -TURN_SPEED, false); // this interesting line causes the robot to reverse swing with the left drivetrain.
+    chassis.pid_swing_set(LEFT_SWING, 80_deg, 10, -NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(12_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(180_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(8_in, NORM, false);
+    chassis.pid_wait();
+  // 3)
+    chassis.pid_odom_set(-5_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    // raise lift to height of holder + pin
+    chassis.pid_odom_set(20_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(315_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(4_in, NORM, false);
+    chassis.pid_wait();
+  // 4) 
+    chassis.pid_odom_set(-4_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(0_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(20_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(315_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(6_in, NORM, false);
+    chassis.pid_wait();
+    // lower lift to height of pin on ground
+    // grab pin from ground
+  // 5)
+    chassis.pid_odom_set(-6_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(180_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(12_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(2_in, NORM, false);
+    chassis.pid_wait();
+  // 6)
+    chassis.pid_odom_set(-2_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(120_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(23_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(180_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(2_in, NORM, false);
+    chassis.pid_wait();
+  // 7) -- this would be a good spot for a sensor realignment if need be
+    chassis.pid_odom_set(-2_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(10_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(240_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(4_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    // he needs to approach the holder from the right side, not from the wall side
+    chassis.pid_odom_set(50_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(0_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(11_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(7_in, norm, false);
+    chassis.pid_wait();
+  // 8) funkified
+    chassis.pid_odom_set(-5_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(225_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    // claw should be closed atp
+    chassis.pid_odom_set(15_in, 30, false);
+    chassis.pid_wait();
+    // open claw and grab pin + cup
+  // 9)
+    chassis.pid_odom_set(-17_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(5_in, norm, false);
+    chassis.pid_wait();
+    // set pin in holder and release claw
+  // 10)
+    chassis.pid_odom_set(-5_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(100_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(17_in, norm, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(135_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    // NORMly approach pin + cup with claw closed
+    chassis.pid_odom_set(13_in, 30, false); 
+    chassis.pid_wait();
+    // grab pin + cup
+  // 11)
+    chassis.pid_odom_set(-13_in, 30, false); 
+    chassis.pid_wait();
+    chassis.pid_turn_set(90_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(3_in, 30, false); 
+    chassis.pid_wait();
+  // 12) R U N
+    chassis.pid_odom_set(-3_in, 30, false); 
+    chassis.pid_wait();
+    chassis.pid_turn_set(350_deg, TURN_SPEED, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(40_in, 127, false); //sprint
+    chassis.pid_wait();
+}
+
+/// begin in same starting position as Cyan
+// memes
+void autonRouteOrange(){
+  const int NORM = 80;
+
+  // turn to face holder
+  chassis.pid_turn_set(315_deg, TURN_SPEED, false);
+
+  // 1)
+    // robot is holding pin, grabber active
+    // lift pin to height of holder (empty)
+    chassis.pid_odom_set(15_in, TURN_SPEED, false);
+    chassis.pid_wait();
+    // deactivate grabber - release pin
+  // 2)
+    chassis.pid_odom_set(-2_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_swing_set(LEFT_SWING, 45_deg, 5, -NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(7_in, DRIVE_SPEED, false);
+    chassis.pid_wait();
+  // 3)
+    chassis.pid_swing_set(RIGHT_SWING, 315_deg, 5, -NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(9_in, NORM, false);
+    chassis.pid_wait();
+  // 4)
+    chassis.pid_odom_set(-5_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(70_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(24_in, NORM, false);
+    chassis.pid_wait(); 
+    chassis.pid_turn_set(180_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(8_in, NORM, false);
+    chassis.pid_wait(); 
+  // 5)
+    chassis.pid_odom_set(-2_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(10_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(240_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(4_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    // he needs to approach the holder from the right side, not from the wall side
+    chassis.pid_odom_set(50_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(0_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(11_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(10_in, NORM, false);
+    chassis.pid_wait();
+  // 6)
+    chassis.pid_odom_set(-10_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(225_deg, NORM, false);
+    chassis.pid_wait();
+    // claw should be closed atp
+    chassis.pid_odom_set(19_in, 30, false);
+    chassis.pid_wait();
+    // open claw and grab pin + cup
+  // 7)
+    chassis.pid_odom_set(-19_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(7_in, NORM, false);
+    chassis.pid_wait();
+    // set pin in holder and release claw
+  // 8)
+    chassis.pid_turn_set(180_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(14_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(90_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(50_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(60_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(20_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(180_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(12_in, NORM, false);
+    chassis.pid_wait();
+  // 9) -- to be adjusted
+    chassis.pid_odom_set(-12_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(22_in, NORM, false);
+    chassis.pid_wait();
+  // 10)
+    chassis.pid_odom_set(-5_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(225_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(17_in, NORM, false);
+    chassis.pid_wait();
+  // 11)
+    chassis.pid_odom_set(-17_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(270_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(5_in, NORM, false);
+    chassis.pid_wait();
+  // 12)
+    chassis.pid_odom_set(-5_in, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_turn_set(315_deg, NORM, false);
+    chassis.pid_wait();
+    chassis.pid_odom_set(50_in, NORM, false);
+    chassis.pid_wait();
 
 }
