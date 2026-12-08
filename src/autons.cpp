@@ -589,11 +589,10 @@ void autonRouteOrange(){
   chassis.pid_turn_set(315_deg, TURN_SPEED, false);
 
   // 1)
-    // robot is holding pin, grabber active
+    // robot is holding pin
     // lift pin to height of holder (empty)
     chassis.pid_odom_set(15_in, TURN_SPEED, false);
     chassis.pid_wait();
-    // deactivate grabber - release pin
   // 2)
     chassis.pid_odom_set(-2_in, NORM, false);
     chassis.pid_wait();
@@ -601,14 +600,17 @@ void autonRouteOrange(){
     chassis.pid_wait();
     chassis.pid_odom_set(7_in, DRIVE_SPEED, false);
     chassis.pid_wait();
+    // lower lift to ground pickup height
   // 3)
     chassis.pid_swing_set(RIGHT_SWING, 315_deg, 5, -NORM, false);
     chassis.pid_wait();
     chassis.pid_odom_set(9_in, NORM, false);
     chassis.pid_wait();
+    // raise lift to height of holder + pin
   // 4)
     chassis.pid_odom_set(-5_in, NORM, false);
     chassis.pid_wait();
+    // lower lift to ground pickup height
     chassis.pid_turn_set(70_deg, NORM, false);
     chassis.pid_wait();
     chassis.pid_odom_set(24_in, NORM, false);
@@ -675,7 +677,7 @@ void autonRouteOrange(){
     chassis.pid_wait();
     chassis.pid_odom_set(12_in, NORM, false);
     chassis.pid_wait();
-  // 9) -- to be adjusted
+  // 9)
     chassis.pid_odom_set(-12_in, NORM, false);
     chassis.pid_wait();
     chassis.pid_turn_set(270_deg, NORM, false);
@@ -696,7 +698,7 @@ void autonRouteOrange(){
     chassis.pid_wait();
     chassis.pid_odom_set(5_in, NORM, false);
     chassis.pid_wait();
-  // 12)
+  // 12) - R U N !
     chassis.pid_odom_set(-5_in, NORM, false);
     chassis.pid_wait();
     chassis.pid_turn_set(315_deg, NORM, false);

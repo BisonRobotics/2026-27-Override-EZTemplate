@@ -11,17 +11,20 @@ ez::Drive chassis(
     {-11, 12, -13, 14},     // Left Chassis Ports (negative port will reverse it!)
     {15, -16, 17, -18},  // Right Chassis Ports (negative port will reverse it!)
 
-    21,      // IMU Port
+    19,      // IMU Port
     4.125,  // Wheel Diameter (Remember, 4" wheels without screw holes are actually 4.125!)
     400);   // Wheel RPM = cartridge * (motor gear / wheel gear)
 
 // Uncomment the trackers you're using here!
 // - `8` and `9` are smart ports (making these negative will reverse the sensor)
 //  - you should get positive values on the encoders going FORWARD and RIGHT
-// - `2.75` is the wheel diameter
-// - `4.0` is the distance from the center of the wheel to the center of the robot
 ez::tracking_wheel horiz_tracker(-10, 2.75, 5.59);  // This tracking wheel is perpendicular to the drive wheels
 ez::tracking_wheel vert_tracker(-19, 2.75, 0.23);   // This tracking wheel is parallel to the drive wheels
+
+bool clawClosed = true;
+ez::Piston clawPiston{'A', clawClosed};
+pros::MotorGroup clawMotors{{3, -4},pros::v5::MotorGears::blue}; // one needs to b reversed
+pros::MotorGroup liftMotors{{-11, 12}, pros::v5::MotorGears::blue}; // again, one needs to b reversed
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -168,7 +171,6 @@ void screen_print_tracker(ez::tracking_wheel *tracker, std::string name, int lin
  */
 void ez_screen_task() {
 
-  std::cout << "ez_screen_task() is running (hi output!)";
   while (true) {
     // Only run this when not connected to a competition switch
     if (!pros::competition::is_connected()) {
@@ -189,7 +191,6 @@ void ez_screen_task() {
                            1);  // Don't override the top Page line
 
 
-          ez::screen_print("are you there bro", 5);
           // Display all trackers that are being used
           //screen_print_tracker(chassis.odom_tracker_left, "l", 4);
           //screen_print_tracker(chassis.odom_tracker_right, "r", 5);
@@ -284,6 +285,36 @@ void opcontrol() {
 
     // . . .
     // Put more user control code here!
+
+
+    // driver control - claw
+    std::cout << "clawClosed is " << clawClosed << std::endl;
+    if ( master.get_digital(DIGITAL_X) && !clawClosed ) {
+      std::cout << "we just closed the claw" << std::endl;
+      clawPiston.set(true); // pistons actuated (close the claw)
+      clawClosed = true;
+      clawMotors.move_velocity(0); // ok now stop 
+    } else if ( master.get_digital(DIGITAL_X) && clawClosed ) {
+      std::cout << "we just opened the claw" << std::endl;
+      clawPiston.set(false); // pistons not actuated (open the claw)
+      clawMotors.move_velocity(127);
+      clawClosed = false;
+      std::cout << "clawClosed is " << clawClosed << std::endl;
+    }
+
+    // driver control - lift
+    if( master.get_digital(DIGITAL_R1) ){
+      std::cout << "lift up" << std::endl;
+      liftMotors.move_velocity(60);
+    }
+    else if( master.get_digital(DIGITAL_R2) ){
+      std::cout << "lift down" << std::endl;
+      liftMotors.move_velocity(-60);
+    }
+
+
+    
+
     // . . .
 
     pros::delay(ez::util::DELAY_TIME);  // This is used for timer calculations!  Keep this ez::util::DELAY_TIME
